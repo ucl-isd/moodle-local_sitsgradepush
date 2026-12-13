@@ -27,6 +27,7 @@ use local_sitsgradepush\api\irequest;
 use local_sitsgradepush\assessment\assessment;
 use local_sitsgradepush\assessment\assessmentfactory;
 use local_sitsgradepush\assessment\unknownassessment;
+use local_sitsgradepush\event\assessment_mapped;
 use local_sitsgradepush\output\pushrecord;
 use local_sitsgradepush\submission\submissionfactory;
 
@@ -541,6 +542,16 @@ class manager {
 
         // Update assessment type of the mapped assessment for the assessment type plugin if it is installed.
         assesstype::update_assess_type($newmappingid, assesstype::ACTION_LOCK);
+
+        // Announce the mapping here, so every caller gets its extensions and candidate numbers processed.
+        assessment_mapped::create([
+            'context' => context_course::instance($record->courseid),
+            'other' => [
+                'mappingid' => $newmappingid,
+                'mabid' => $record->componentgradeid,
+                'courseid' => $record->courseid,
+            ],
+        ])->trigger();
 
         return $newmappingid;
     }
