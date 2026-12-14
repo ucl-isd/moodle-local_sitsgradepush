@@ -1932,9 +1932,12 @@ class manager {
      * Get MAB options for assessment wizard - unmapped component grades (MABs).
      *
      * @param int $courseid
+     * @param string[] $assessmenttypes Optionally only return MAB options having the
+     * specified assessment types. For example, to return only in-person exams this
+     * might be ['EC04', 'EC14'].
      * @return array
      */
-    public function get_mab_options_for_assessment_wizard(int $courseid): array {
+    public function get_mab_options_for_assessment_wizard(int $courseid, array $assessmenttypes = []): array {
         global $DB;
 
         $modoccs = $this->get_component_grade_options($courseid);
@@ -1960,8 +1963,15 @@ class manager {
         $sql = "SELECT mab.id, mab.mapcode, mab.mabseq, mab.mabname, mab.mabperc
                 FROM {" . self::TABLE_COMPONENT_GRADE . "} mab
                 LEFT JOIN {" . self::TABLE_ASSESSMENT_MAPPING . "} amap ON amap.componentgradeid = mab.id
-                WHERE mab.id $insql AND amap.componentgradeid IS NULL
-                ORDER BY mab.mapcode, mab.mabseq";
+                WHERE mab.id $insql AND amap.componentgradeid IS NULL";
+
+        if (!empty($assessmenttypes)) {
+            [$astsql, $astparams] = $DB->get_in_or_equal($assessmenttypes, SQL_PARAMS_NAMED);
+            $sql .= " AND mab.astcode $astsql";
+            $inparams += $astparams;
+        }
+
+        $sql .= " ORDER BY mab.mapcode, mab.mabseq";
 
         return $DB->get_records_sql($sql, $inparams);
     }
