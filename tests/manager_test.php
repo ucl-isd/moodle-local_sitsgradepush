@@ -27,6 +27,7 @@ use local_sitsgradepush\api\client_factory;
 use local_sitsgradepush\api\irequest;
 use local_sitsgradepush\assessment\assessment;
 use local_sitsgradepush\assessment\assessmentfactory;
+use local_sitsgradepush\event\assessment_mapped;
 use moodle_exception;
 use sitsapiclient_easikit\requests\pushgrade;
 
@@ -590,6 +591,29 @@ final class manager_test extends base_test_class {
             // Test that the component grade is mapped.
             $this->assertNotEmpty($this->manager->is_component_grade_mapped($this->mab1->id, $type));
         }
+    }
+
+    /**
+     * Test that saving a mapping triggers the assessment mapped event, whoever the caller is.
+     *
+     * @covers \local_sitsgradepush\manager::save_assessment_mapping
+     * @return void
+     */
+    public function test_save_assessment_mapping_triggers_assessment_mapped(): void {
+        $this->setup_testing_environment();
+
+        $sink = $this->redirectEvents();
+        $mappingid = $this->save_mapping($this->mab1->id, $this->assign1->cmid, $this->markstransfertype['main']);
+        $events = array_values(array_filter($sink->get_events(), fn($event) => $event instanceof assessment_mapped));
+        $sink->close();
+
+        $this->assertCount(1, $events);
+        $this->assertEquals(context_course::instance($this->course1->id), $events[0]->get_context());
+        $this->assertEquals([
+            'mappingid' => $mappingid,
+            'mabid' => $this->mab1->id,
+            'courseid' => $this->course1->id,
+        ], $events[0]->other);
     }
 
     /**

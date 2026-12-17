@@ -16,7 +16,6 @@
 
 namespace local_sitsgradepush\external;
 
-use context_course;
 use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
@@ -117,23 +116,7 @@ class map_assessment extends external_api {
             $data->reassessment = $params['reassess'];
             $data->extensionsselection = $params['extensions'];
             $data->partid = $params['partid'];
-            $mappingid = $manager->save_assessment_mapping($data);
-
-            // Fail to map assessment.
-            if (!$mappingid) {
-                throw new \moodle_exception('error:failtomapassessment', 'local_sitsgradepush');
-            }
-
-            // Trigger assessment mapping event.
-            $event = \local_sitsgradepush\event\assessment_mapped::create([
-              'context' => context_course::instance($data->courseid),
-              'other' => [
-                  'mappingid' => $mappingid,
-                  'mabid' => $data->componentgradeid,
-                  'courseid' => $data->courseid,
-              ],
-            ]);
-            $event->trigger();
+            $manager->save_assessment_mapping($data);
 
             return [
                 'success' => true,
