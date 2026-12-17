@@ -130,7 +130,6 @@ $string['error:failed_to_get_scn_for_student'] = 'Failed to get candidate number
 $string['error:failed_to_queue_fetch_scn_task'] = 'Failed to queue fetch candidate numbers task: {$a}';
 $string['error:failed_to_save_candidate_number'] = 'Failed to save candidate numbers: {$a}';
 $string['error:failtogetstudentsfromsits'] = 'Failed to get students data from SITS.';
-$string['error:failtomapassessment'] = 'Failed to map assessment component to source.';
 $string['error:grade_items_not_found'] = 'Grade items not found.';
 $string['error:gradebook_disabled'] = 'Gradebook transfer feature is disabled.';
 $string['error:grademinmax'] = 'Grade min/max values are not 0 and 100.';

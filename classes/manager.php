@@ -495,11 +495,11 @@ class manager {
      * Save component grade mapping to database. Used by the select existing activity page.
      *
      * @param \stdClass $data
-     * @return int|bool
+     * @return int
      * @throws \dml_exception
      * @throws \moodle_exception
      */
-    public function save_assessment_mapping(\stdClass $data): int|bool {
+    public function save_assessment_mapping(\stdClass $data): int {
         global $DB, $USER;
 
         // Validate component grade.

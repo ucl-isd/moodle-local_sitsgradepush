@@ -116,12 +116,7 @@ class map_assessment extends external_api {
             $data->reassessment = $params['reassess'];
             $data->extensionsselection = $params['extensions'];
             $data->partid = $params['partid'];
-            $mappingid = $manager->save_assessment_mapping($data);
-
-            // Fail to map assessment.
-            if (!$mappingid) {
-                throw new \moodle_exception('error:failtomapassessment', 'local_sitsgradepush');
-            }
+            $manager->save_assessment_mapping($data);
 
             return [
                 'success' => true,
