@@ -1689,6 +1689,21 @@ final class manager_test extends base_test_class {
     }
 
     /**
+     * Test that the course mappings carry the MAB fields the combined due date request needs.
+     *
+     * @covers \local_sitsgradepush\manager::get_assessment_mappings_by_courseid
+     * @return void
+     */
+    public function test_get_assessment_mappings_by_courseid_has_cdd_request_fields(): void {
+        $this->setup_testing_environment(assessmentfactory::get_assessment('mod', $this->assign1->cmid));
+
+        $mapping = $this->manager->get_assessment_mappings_by_courseid($this->course1->id)[$this->mappingid1];
+        foreach (['academicyear', 'modcode', 'modocc', 'mabseq', 'periodslotcode'] as $field) {
+            $this->assertSame($this->mab1->$field, $mapping->$field);
+        }
+    }
+
+    /**
      * Test the remove mapping method.
      *
      * @covers \local_sitsgradepush\manager::remove_mapping

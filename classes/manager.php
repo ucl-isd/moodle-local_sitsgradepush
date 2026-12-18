@@ -1670,7 +1670,7 @@ class manager {
         } else {
             $extensionenabledonlysql = '';
         }
-        $sql = "SELECT am.*, cg.mapcode, cg.mabseq, cg.astcode
+        $sql = "SELECT am.*, cg.mapcode, cg.mabseq, cg.astcode, cg.academicyear, cg.modcode, cg.modocc, cg.periodslotcode
                 FROM {" . self::TABLE_ASSESSMENT_MAPPING . "} am
                 JOIN {" . self::TABLE_COMPONENT_GRADE . "} cg ON am.componentgradeid = cg.id
                 WHERE courseid = :courseid $extensionenabledonlysql";
